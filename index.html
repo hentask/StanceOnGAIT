@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Augment, Don’t Outsource — My Stance on Generative AI</title>
+  <meta name="description" content="A professional essay on current stance, future outlook, and ethical principles for Generative AI by Henry Tasker." />
+  <meta name="author" content="Henry Tasker" />
+  <meta property="og:title" content="Augment, Don’t Outsource — My Stance on Generative AI" />
+  <meta property="og:description" content="Current stance, future outlook, and ethics of Generative AI." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="" />
+  <meta property="og:url" content="" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#111827" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧠</text></svg>">
+  <style>
+    /* ===== Base & Layout ===== */
+    :root{
+      --bg: #0b0c10;         /* dark background */
+      --bg-elev: #111827;    /* elevated surfaces */
+      --text: #e5e7eb;       /* primary text */
+      --muted: #cbd5e1;      /* secondary text */
+      --brand: #60a5fa;      /* accent */
+      --brand-2: #22d3ee;    /* accent 2 */
+      --ring: rgba(96,165,250,.4);
+      --maxw: 900px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #ffffff;
+        --bg-elev: #f8fafc;
+        --text: #111827;
+        --muted: #374151;
+        --brand: #0ea5e9;
+        --brand-2: #6366f1;
+        --ring: rgba(14,165,233,.3);
+      }
+    }
+    html,body{height:100%}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--text);
+      line-height:1.65;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    }
+    a{ color: var(--brand); text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+    .wrap{ max-width: var(--maxw); margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    /* ===== Header ===== */
+    header.site{ background: linear-gradient(135deg, var(--bg-elev), transparent 60%); border-bottom: 1px solid rgba(148,163,184,.15); }
+    header .wrap{ padding-top: 3rem; padding-bottom: 2rem; }
+    .eyebrow{ color: var(--muted); font-size: .95rem; margin-bottom: .25rem; }
+    h1.title{ font-size: clamp(1.8rem, 2.6vw + 1.2rem, 2.6rem); line-height:1.2; margin:.25rem 0 0; }
+    .subtitle{ color: var(--muted); margin-top:.5rem; }
+
+    /* ===== TOC ===== */
+    nav.toc{ position: sticky; top: .75rem; background: var(--bg-elev); border:1px solid rgba(148,163,184,.15); border-radius: .75rem; padding: .75rem 1rem; margin: 1.5rem 0 2rem; }
+    nav.toc h2{ font-size:1rem; margin:.25rem 0 .5rem; letter-spacing:.02em; color:var(--muted); }
+    nav.toc ol{ list-style: decimal inside; margin:0; padding:0; }
+    nav.toc a{ display:block; padding:.2rem 0; }
+
+    /* ===== Article ===== */
+    article{ counter-reset: h2; }
+    h2.section{ font-size: clamp(1.35rem, 1.4vw + 1rem, 1.75rem); margin: 2.25rem 0 1rem; position: relative; }
+    h2.section::before{ counter-increment: h2; content: "Section " counter(h2) " — "; color: var(--brand-2); font-weight:600; letter-spacing:.02em; margin-right:.25rem; }
+    h3{ font-size:1.15rem; margin:1.25rem 0 .5rem; }
+    p{ margin:.75rem 0; }
+    blockquote{ margin: 1rem 0; padding: .75rem 1rem; border-left: 4px solid var(--brand); background: rgba(96,165,250,.08); border-radius:.25rem; }
+    ul,ol{ padding-left:1.25rem; }
+    .meta{ font-size:.95rem; color:var(--muted); margin-top:.25rem; }
+
+    /* callouts */
+    .callout{ border:1px solid rgba(148,163,184,.18); background:linear-gradient(180deg, rgba(148,163,184,.08), rgba(148,163,184,.04)); padding:1rem; border-radius:.75rem; }
+
+    /* ===== Footer ===== */
+    footer{ border-top:1px solid rgba(148,163,184,.15); margin-top:3rem; }
+    footer .wrap{ padding-top:1.25rem; padding-bottom:2rem; color:var(--muted); font-size:.95rem; }
+
+    /* ===== Back to Top ===== */
+    #toplink{ position:fixed; right: 1rem; bottom: 1rem; display:inline-block; padding:.55rem .7rem; border-radius:.6rem; background:var(--bg-elev); border:1px solid rgba(148,163,184,.25); box-shadow: 0 6px 18px rgba(0,0,0,.15); color:var(--text); opacity:.9; }
+    #toplink:hover{ opacity:1 }
+
+    /* ===== Print ===== */
+    @media print{
+      :root{ --bg:#fff; --text:#111; --muted:#333; }
+      body{ background:#fff; color:#111; }
+      nav.toc, #toplink{ display:none; }
+      .wrap{ max-width: 7in; }
+      h2.section{ page-break-after: avoid; }
+      p, li{ page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a id="top"></a>
+  <header class="site">
+    <div class="wrap">
+      <div class="eyebrow">Henry Tasker · [Course Title] · [Instructor Name] · [Date]</div>
+      <h1 class="title">Augment, Don’t Outsource: My Stance on Generative AI—Now, Next, and Ethically</h1>
+      <p class="subtitle">An essay articulating a practical stance on how I use generative AI today, where I think it’s headed, and the principles that should guide its development and use.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#current-stance">Where I Stand Right Now</a></li>
+        <li><a href="#future">Where I Think AI Is Going</a></li>
+        <li><a href="#ethics">My Ethical Stance</a></li>
+        <li><a href="#conclusion">Conclusion: Agency in the Loop</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <!-- ===== Section I ===== -->
+      <section id="current-stance">
+        <h2 class="section">Where I Stand Right Now</h2>
+        <p>When I first opened ChatGPT, I felt two things at once: excitement at the scope of what it could do and a pulse of fear about what it might change. That mix didn’t disappear; it matured. Today, my view of Generative AI (GAI) is neither utopian nor fatalistic. I see it as a force multiplier for the parts of myself I value—curiosity, creativity, and critical thinking—<em>if</em> I use it deliberately.</p>
+        <p>I use GAI as a collaborator, not a ghostwriter. If I let a model write a full draft and I merely clean it up, I can feel my voice flatten. Instead, I start with my own raw notes—half‑formed ideas, contradictions, fragments of experience—and then I direct the model to interrogate me: <em>What am I missing? What’s the strongest counterexample? What structure would surprise a skeptical reader?</em> That “Socratic” pattern preserves authorship while sharpening argument. It turns the foggy middle of creative work into a faster, more iterative dialogue. I’m not outsourcing thinking; I’m externalizing parts of it so I can examine them more clearly.</p>
+        <p>This approach also keeps me honest about limitations. I’ve seen hallucinations—confident but wrong claims—and I treat them like an occupational hazard. My rule of thumb is simple: use models most strongly in roles where truth claims are minimal (brainstorming, structure, tone), and tighten verification when facts matter (ask for sources, spot‑check against primary materials, and don’t rely on fluent text without proof).</p>
+        <p>I also build “AI‑off” phases into my process. Sometimes I write a paragraph entirely by hand before I compare it to an AI‑assisted outline. Other times I generate multiple outlines with AI but do the first draft cold, then use the AI for critique. Those toggles prevent overreliance and keep my own creative muscles engaged. The practical effect is that GAI compresses the “messy middle” of knowledge work—drafting, revising, exploring alternatives, and pattern‑finding—without relieving me of judgment. If anything, it shifts the bottleneck back to me: deciding what to ask, which path to pursue, and when to reject a polished‑sounding answer that doesn’t hold up. In that sense, GAI raises the premium on distinctly human capabilities—problem framing, taste, and audience judgment.</p>
+        <p>In my coursework and projects, I’ve used this co‑creative stance to go deeper, not lazier. I often prompt the model to interview me about an experience—pushing for conflict, surprise, and what changed in my thinking—then I shape those answers into an argument and ask the model to stress‑test my logic. Or I’ll ask it to propose three structures that would persuade different audiences and then justify the trade‑offs among them. The output still sounds like <em>me</em>, only sharper. The tool is the medium; the message—its insights and priorities—is mine.</p>
+      </section>
+
+      <!-- ===== Section II ===== -->
+      <section id="future">
+        <h2 class="section">Where I Think AI Is Going</h2>
+        <p>The limiting factor for AI progress right now isn’t just clever training tricks—it’s <strong>compute</strong>: the chips, clusters, energy, and cooling required to train and serve large models. Capability jumps tend to follow surges in available computation. As accelerator hardware improves and data centers expand, I expect continued leaps, though they’ll concentrate where compute is available and affordable.</p>
+        <p>Near‑term, I see two parallel arcs. One arc is <strong>smaller, cheaper, closer</strong>: more efficient models running on devices, browsers, and wearables. This means better privacy, lower latency, and assistants that feel ambient rather than remote. The other arc is <strong>bigger, scarcer, specialized</strong>: huge multimodal systems trained on massive clusters that only a few labs or consortia can afford. The result will be a hybrid world—smarter at the edge, larger at the core—where everyday tasks run locally while heavy science, enterprise planning, and complex reasoning are handled in the cloud.</p>
+        <p>I don’t think the future is just more LLMs in a browser tab. I expect a shift toward <strong>embodied and situated AI</strong>—systems that perceive with sensors, act through robots or wearables, and learn inside high‑fidelity simulations before touching the real world. You can already see the ingredients: industrial digital‑twin platforms that let companies design factories, rehearse logistics, and train robot fleets safely in simulation; cross‑embodiment learning that transfers skills among different robots; and increasingly capable foundation models that understand text, images, audio, code, and 3‑D scenes. That pipeline—simulate, transfer, iterate—will accelerate deployment in warehouses, labs, hospitals, and farms.</p>
+        <p>On the consumer side, I expect a steady migration from “AI on your phone” to “AI in your <em>field of view</em>.” Smart glasses and other wearables will improve until the interface shifts from typing to <em>looking and asking</em>. When these devices become as reliable as earbuds, contextual assistance—translation, recognition, reminders, and safety cues—will feel like a natural extension of perception. Combined with augmented reality (AR) overlays and spatial computing, assistants will guide us through tasks in real time: calibrating machinery, preparing a recipe, or assembling furniture, with step‑by‑step prompts anchored to the world around us.</p>
+        <p>This same shift will quietly rewire industries. Architecture and construction will iterate in digital twins before breaking ground. Surgeons will rehearse rare procedures and review multimodal patient data in immersive contexts. Precision agriculture will blend satellite imagery, sensor networks, and on‑farm robotics to conserve inputs and improve yields. Sports training will move from heuristic drills to model‑guided micro‑adjustments. Urban planners will pressure‑test zoning, transit, and flood plans in simulated cities before policies hit the street. The payoff isn’t just speed; it’s the ability to explore counterfactuals safely and cheaply.</p>
+        <div class="callout">
+          <strong>Constraints to watch:</strong> (1) concentration of compute—chips, energy, and cooling are unevenly distributed, giving outsized influence to a few actors; (2) sustainability—large models consume significant electricity and, in some regions, water for cooling. A responsible future pairs capability scaling with accountability: energy transparency, incentives for cleaner grids, and norms that reward efficiency when it doesn’t compromise safety.
+        </div>
+      </section>
+
+      <!-- ===== Section III ===== -->
+      <section id="ethics">
+        <h2 class="section">My Ethical Stance</h2>
+        <p>My ethics lens starts with a simple premise: if these systems are going to be everywhere, then the people who live with them—not just those who build them—need to understand them. In practice, that means raising the floor on AI literacy for the public and raising the bar on duty of care for developers, deployers, and institutions.</p>
+        <h3>What builders and deployers owe us</h3>
+        <ul>
+          <li><strong>Lawful, respectful data practices.</strong> Training data should respect creator rights, privacy, and reasonable expectations. Provenance and permission matter; traceable licensing and opt‑in datasets are the direction of travel.</li>
+          <li><strong>Accountability proportional to risk.</strong> High‑risk uses (employment, credit, healthcare, critical infrastructure) should face stricter obligations than low‑risk creativity tools.</li>
+          <li><strong>Manageable, auditable risk—before and after deployment.</strong> Map, measure, and mitigate harm across the lifecycle with evaluation, red‑teaming, and monitoring.</li>
+          <li><strong>Authenticity and traceability by default.</strong> As synthetic media proliferates, ship provenance signals (content credentials) so people can inspect origin and edits.</li>
+          <li><strong>Sustainability disclosures and incentives.</strong> Disclose energy and water footprints; optimize efficiency; shift workloads to cleaner grids where possible.</li>
+          <li><strong>Guardrails for concentration of power.</strong> Prevent a handful of actors from owning the defaults for everyone’s tools and information diets, while preserving open research and startup pathways.</li>
+        </ul>
+        <h3>What the public (including me) should practice</h3>
+        <ul>
+          <li><strong>AI literacy as a civic competency.</strong> Understand how systems work, where they fail, and how to verify outputs. Treat fluent text as <em>unverified</em> until proven otherwise.</li>
+          <li><strong>Verification first.</strong> Require sources for factual claims and cross‑check at least one primary source before sharing or submitting.</li>
+          <li><strong>Disclosure.</strong> When AI materially shapes my work (beyond spell‑check), say so—especially in academic or professional contexts where attribution matters.</li>
+          <li><strong>Fairness checks.</strong> When using AI for judgments (summarizing candidates, grading, ranking), test for obvious biases and keep a human in the loop.</li>
+          <li><strong>Privacy restraint.</strong> Don’t paste sensitive personal or confidential data into systems without a clear policy and need.</li>
+          <li><strong>Right‑sized models.</strong> Prefer efficient models for routine tasks; avoid frontier horsepower when unnecessary; run heavy jobs thoughtfully.</li>
+        </ul>
+        <h3>Where I draw firm lines</h3>
+        <ul>
+          <li><strong>No delegation of consequential decisions to opaque systems.</strong> Humans must retain meaningful oversight in safety‑critical and rights‑impacting contexts (hiring, lending, medical triage, sentencing).</li>
+          <li><strong>No use without provenance when authenticity matters.</strong> If synthetic content could affect someone’s reputation, wallet, vote, or health, it should carry verifiable origin and edit history—or be withheld.</li>
+          <li><strong>No black box in public institutions.</strong> Public deployments should meet higher transparency standards: evaluation reports, red‑team results, and clear recourse mechanisms.</li>
+        </ul>
+      </section>
+
+      <!-- ===== Section IV ===== -->
+      <section id="conclusion">
+        <h2 class="section">Conclusion: Agency in the Loop</h2>
+        <p>The core throughline across my current stance, my future outlook, and my ethics is the same: <strong>keep human agency in the loop.</strong> GAI can widen my search space, accelerate iteration, and make me a more reflective creator <em>if</em> I stay in the role of director—choosing questions, setting constraints, and exercising judgment.</p>
+        <p>Looking ahead, AI will likely become ambient: smaller models living on devices and in wearables, larger models operating in the cloud, and a growing reliance on simulation to train embodied systems. Those trends can deliver real gains across industries and everyday life, but only if we pair capability with responsibility—lawful data practices, risk‑proportional governance, authenticity by default, and sustainability that scales with use.</p>
+        <p>Ultimately, the promise of GAI is not to replace thinking but to reshape it—moving some of the drafting and searching outside our heads so we can focus on framing, deciding, and creating with greater clarity. My commitment is to use these tools to augment, not outsource—to interrogate my assumptions, verify my facts, and bring more of myself to the work.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© <span id="year"></span> Henry Tasker. All rights reserved.</p>
+      <p class="meta">Built for a Generative AI Tools course. This page is static, lightweight, and print‑friendly. Host on GitHub Pages by placing this file in a public repository as <code>index.html</code>.</p>
+    </div>
+  </footer>
+
+  <a href="#top" id="toplink" aria-label="Back to top">↑</a>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
